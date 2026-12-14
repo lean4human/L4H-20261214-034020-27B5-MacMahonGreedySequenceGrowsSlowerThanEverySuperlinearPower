@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean 的零下标就是纸面的第一项。零下标处的项值为一，纸面没有额外添加一个零项。",
+      "clause": "sequence-domain",
+      "conclusion": "结论必须对每个满足这组条件的完整无限序列成立。把唯一确定的数列写为全称条件式保存了原问题。",
+      "definitions": "纸面第 k 项对应 A (k−1)。严格递增的自然数函数从一开始，故每一项都是正整数。",
+      "dependencies": "这里使用自然数的顺序、StrictMono 和后续 IsLeast 条件。在初值一的情况下无需额外引入正整数型。",
+      "hypotheses": "A 0 = 1 固定初值，StrictMono A 给出严格增长。这两项和后续每步递推合取，均位于蕴含的前件。",
+      "nonvacuity": "从一开始，任一有限前缀的总和加一就是合法候选的一个例子，故可逐步取最小候选构成整条序列。",
+      "quantifiers": "外层量词遍及所有从自然数到自然数的函数 A，后面的蕴含只要求满足首项、递增性和贪心递推的函数。",
+      "scope_and_credit": "麦克马洪构造在 E359 中先以一般初值介绍。紧接着的专门问句将初值固定为一，本项据此登记。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "前缀仅含一时，禁用的非空区间和就是一，第二项为二。前缀为一、二时，额外禁用三，第三项为四。",
+      "clause": "greedy-minimum",
+      "conclusion": "每步都必须选择首个允许的数。只满足不等于已有区间和的递增序列无法凭这一条性质满足此前件。",
+      "definitions": "IsLeast 同时断言 A (j+1) 属于候选集合且不超过任何候选数，因而形式化了选最小值的贪心规则。",
+      "dependencies": "依赖 IsLeast 的成员性与全体候选上的最小性，以及有限闭区间求和。覆盖不变量由每步的最小性和单项区间维持。",
+      "hypotheses": "候选必须大于当前项且避开前缀内每个允许的区间和。归纳地，所有不超过当前项的正整数已由前缀覆盖，所以原文的最小正缺失数自动大于当前项。",
+      "nonvacuity": "前缀的区间和至多等于正项总和，而总和加一也大于末项。自然数良序给出最小候选，且最小候选唯一。",
+      "quantifiers": "每个自然数 j 都有一步递推，纸面相应步是 k=j+1。IsLeast 在本步合格的全部自然数候选 m 中取最小元。",
+      "scope_and_credit": "这是专著印本第 94 页的首项为一的区间和构造。该页下文继而讨论更一般的排斥条件及密度，属于另外的问法。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a=b≤j 时区间为单元素。a>b 时区间为空且和为零，而候选必为正，所以允许这些额外端点对不改变候选集。",
+      "clause": "contiguous-intervals",
+      "conclusion": "候选值要与每个合格连续区间的和相异。连续性、两端均计入以及可用单项区间与中英题面一致。",
+      "definitions": "Finset.Icc a b 包含从 a 到 b 的全部自然数端点和中间下标。Finset.Iic j 在自然数上覆盖从零至 j 的已知前缀。",
+      "dependencies": "对应固定 IsGoodFor 的有限区间包含式与求和记号。展开定义后的 Finset.sum 与上游写作求和符号的和取相同的项。",
+      "hypotheses": "区间选择只依赖当前前缀，未来项完全无关。m 还受外层 A j < m 约束，初值及严格增长保证各项为正。",
+      "nonvacuity": "单项区间始终存在，前缀从索引零起含至少一项。前缀总和之上的数避开所有区间和，排斥条件确实允许候选。",
+      "quantifiers": "对每个自然数端点 a、b 检查整段包含性。非空时这个蕴含的前件等价于 a≤b≤j 中的上界要求，平移后给出纸面的一至 k。",
+      "scope_and_credit": "书中 interval sum 和 E359 的 consecutive earlier terms 对应中文的连续段。此处覆盖前缀的任意非空连续段。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "c=0 不在题目范围内。递增正整数列在纸面上满足 a_k≥k，故零增量处的比值至少为一，严格正性具有实质作用。",
+      "clause": "positive-real-exponent",
+      "conclusion": "每个固定 c 都须有相应的趋零结论。按极限定义，阈值可依赖 c 和误差，因此公式没有附加关于 c 的一致收敛条件。",
+      "definitions": "c 是实数指数增量，真正的幂指数是实数 1+c。正增量恰好对应题名中的每一个超线性幂。",
+      "dependencies": "Lean 使用实数的顺序、加法和实幂。指数增量不承担关于整数幂、可计算指数或指数取值上界的假设。",
+      "hypotheses": "0 < c 是这一层蕴含的前件，包含任意小的正增量，也包含非整数增量。递推的候选集与 c 无关。",
+      "nonvacuity": "例如 c=1、c=1/2 都满足条件，而全称量词还要求任意接近零的正实数。单个指数处的结果仅核对一个实例。",
+      "quantifiers": "对任何已满足前件的 A，再取任意正实数 c。每次求限时 c 先固定，索引 k 之后在自然数中趋于无穷。",
+      "scope_and_credit": "固定 E359 原句在第二个极限后用 any c>0。较大的单一指数和 Andrews 的精确渐近式各自有不同的覆盖范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "从纸面第 k+1 项换到 A k 后，两个分母版本的比值相差因子 ((k+1)/k)^(1+c)，它趋于一并且在 k≥1 为正。零索引处的总定义除法不影响 atTop。",
+      "clause": "limit-and-index",
+      "conclusion": "证 P 即肯定 E359 第二问。经典地证 ¬P 等价于给出满足贪心规则的 A 和固定 c>0，使比值不趋零，例如有正阈值被任意晚的项达到或超过。",
+      "definitions": "分子 A k 与分母底数 k 都转为实数。atTop 代表自然数索引的最终区间，nhds (0 : ℝ) 代表实数零的邻域。",
+      "dependencies": "只需 Mathlib 的自然数滤子、实数邻域、类型转换和实幂。索引平移用尾部上趋一的分母因子，外部定理不属于目标的前件。",
+      "hypotheses": "由首项与严格增长得分子为正，固定 c>0 时在 k≥1 的尾部实幂分母为正。求限只使用给定的贪心条件和正增量。",
+      "nonvacuity": "递推有唯一无限解，极限实际检验该序列。前几个值、固定多个索引或单个趋零子列都无法满足对整个尾部的要求。",
+      "quantifiers": "当 k 趋于无穷时，对每个误差 ε>0 存在阈值，此后所有自然数索引均满足误差要求。阈值可随固定的 c 改变。",
+      "scope_and_credit": "该极限包括 c=1 的二次分母特例，并与 E359 第一问的线性分母发散分开。固定上游的 parts.ii 是同方向的陈述，占位证明不提供结论。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9a95059370f1a276d89671d519ef764c304c7d2609c52b6652d47965dd89591b",
+  "repository": "lean4human/L4H-20261214-034020-27B5-MacMahonGreedySequenceGrowsSlowerThanEverySuperlinearPower",
+  "reviewer_operation": "site-review-wxkGwEAIp8ReS_VRaIUjpCmefd1p9JApJTE6piB8UYU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结 E359 网页的首项一问句同时写有线性分母发散和超线性幂分母趋零，本登记逐字定位第二分句，并保留任意正实增量和完整尾部的量词。1980 年专著印本第 59 页问密度，第 94 页问增长，第 94 至 95 页随后讨论一般数列。Matematikai Lapok 印本第 9 页式（2）的第二式实际印作 m_n n^(−1+ε)→0，和网页选定的分母写法有别，式（3）的二次分母则是 c=1 特例。冻结目标和固定 Formal Conjectures 的 parts.ii 保留同一个网页命题。贪心数列存在且唯一，正向证明或同一闭合命题的否证均能完整回答这一独立子问。",
+  "source_digest": "2efd045c16566aa0215cb553f6971fded0b0054f33a203cfc162ebe88cdc85fb",
+  "target_id": "proposition"
+}

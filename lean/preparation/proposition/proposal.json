@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a_1<a_2<\\cdots$ be a sequence of positive integers with $a_1=1$.",
+      "id": "sequence-domain",
+      "lean_fragment": "∀ (A : ℕ → ℕ),\n  (A 0 = 1 ∧ StrictMono A ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $k\\ge 1$, take $a_{k+1}$ to be the smallest integer greater than $a_k$ that cannot be written as $a_i+a_{i+1}+\\cdots+a_j$ for any $1\\le i\\le j\\le k$.",
+      "id": "greedy-minimum",
+      "lean_fragment": "∀ j : ℕ, IsLeast\n      {m : ℕ | A j < m ∧\n        ∀ a b : ℕ, Finset.Icc a b ⊆ Finset.Iic j →\n          m ≠ Finset.sum (Finset.Icc a b) A}\n      (A (j + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "不能写成 $a_i+a_{i+1}+\\cdots+a_j$（其中 $1\\le i\\le j\\le k$）",
+      "id": "contiguous-intervals",
+      "lean_fragment": "∀ a b : ℕ, Finset.Icc a b ⊆ Finset.Iic j →\n          m ≠ Finset.sum (Finset.Icc a b) A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个实数 $c>0$，下面的极限成立吗？",
+      "id": "positive-real-exponent",
+      "lean_fragment": "∀ c : ℝ, 0 < c →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{k\\to\\infty}\\frac{a_k}{k^{1+c}}=0$$",
+      "id": "limit-and-index",
+      "lean_fragment": "Filter.Tendsto (fun k : ℕ => (A k : ℝ) / (k : ℝ) ^ (1 + c)) Filter.atTop (nhds (0 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6c31b4736aa6892c8a3d1df34cdbb6b0de1aceed",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement formalizes the sequence starting at one and asks whether its terms divided by each fixed superlinear power of their index tend to zero.",
+      "credit": "Percy A. MacMahon introduced the sequence and George E. Andrews studied it and proposed a more precise asymptotic. Paul Erdős and Ronald L. Graham recorded the growth question. Thomas F. Bloom’s 2025 revision of Erdős Problem 359 gives the precise limit used here.",
+      "motivation": "MacMahon’s rule builds a sequence by skipping sums of consecutive terms already chosen. The second question in Erdős Problem 359 asks how close to linear its growth can be.",
+      "statement": "For every real $c>0$, does the following limit hold?\n\n$$\\lim_{k\\to\\infty}\\frac{a_k}{k^{1+c}}=0$$",
+      "title": "Does MacMahon’s greedy sequence starting at one grow slower than every superlinear power?"
+    },
+    "zh": {
+      "contribution": "Lean 固定首项为一的贪心规则，并询问数列每一项除以序号的任意固定超线性幂后是否趋于零。",
+      "credit": "珀西·麦克马洪提出构造。乔治·安德鲁斯研究了数列并提出更精确的渐近猜想。保罗·埃尔德什和罗纳德·格雷厄姆记录了增长问题。本站所用极限来自托马斯·布卢姆编录的埃尔德什问题 359 的二零二五年修订版。",
+      "motivation": "麦克马洪的规则逐项跳过已有项的连续段之和。埃尔德什问题 359 的第二问用幂函数比较这条数列的增长速度。",
+      "statement": "对每个实数 $c>0$，下面的极限成立吗？\n\n$$\\lim_{k\\to\\infty}\\frac{a_k}{k^{1+c}}=0$$",
+      "title": "从一开始的麦克马洪贪心数列的增长比任意超线性幂都慢吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-034020-27B5-MacMahonGreedySequenceGrowsSlowerThanEverySuperlinearPower",
+  "review_scope": {
+    "boundary_cases": "纸面从一计数，Lean 从零计数。闭区间允许单项，空区间的零和不会排除正候选。c=0 排除，k=0 的函数值不影响尾部极限。",
+    "correspondence": {
+      "conclusion": "正向证明给出每个固定正增量下的完整零极限。否证用满足规则的序列和某个固定正增量得到真正的极限失败，直接回答同一是非问。",
+      "correspondence": "冻结稿中英文的九个数学式各自与管理回读一致。零起点 A k 对应纸面 a_(k+1)，相应分母替换只引入趋于一的因子。区间端点平移，实幂和零邻域保持同一含义。",
+      "definitions": "首项一、正整数、严格递增及最小缺失连续段和的规则都在冻结目标中。已覆盖到当前项的归纳不变量保证大于当前项的候选条件与原文构造一致。",
+      "hypotheses": "对所有 A，仅在 A 0 = 1、StrictMono A 且每个 j 的贪心递推均成立时要求结论。再取每个 c : ℝ，在 0 < c 时求限。",
+      "reviewer": "site-review-wxkGwEAIp8ReS_VRaIUjpCmefd1p9JApJTE6piB8UYU",
+      "scope": "覆盖 E359 首项一的第二个极限。第一极限、任意首项的密度、一般排斥序列和 Andrews 的精确猜想各自有独立范围。Porubský 的结果覆盖子列与计数上极限。",
+      "source_statement": "Erdős Problems 第 359 题，网页标明 2025 年 12 月 28 日修订。取首项为一的句子中第二个极限，询问每个固定 c>0 时 a_k/k^(1+c) 是否趋于零。1980 年专著印本第 94 页提供原数列和增长背景。"
+    },
+    "dependencies": "公式由固定 KaTeX 0.19.1 严格模式逐处渲染。Lean 陈述仅 import Mathlib。固定 Formal Conjectures 定义与声明用于独立对照。本站正式准入及解答结论各取其题仓回执。",
+    "domains": "A 及其索引和待选项均取自然数。首项一加严格递增保证各项为正。c、幂底数的转换、幂指数、比值及极限值取实数。",
+    "nonvacuity": "前缀总和加一每步都属于候选集合，良序和最小值唯一性给出唯一无限序列。其初项一、二、四与固定原文相符。",
+    "preparer": "site-publication-6c31b4736aa6892c8a3d1df34cdbb6b0de1aceed",
+    "reviewer": "site-review-wxkGwEAIp8ReS_VRaIUjpCmefd1p9JApJTE6piB8UYU",
+    "source_sha256": "2efd045c16566aa0215cb553f6971fded0b0054f33a203cfc162ebe88cdc85fb",
+    "target_digest": "ae6052abd0ced09561e70fe4ab37b9008c4bcd3e67ba9290b481b51d2b1033ec"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas F. Bloom"
+    ],
+    "locator": "Erdős Problem 359, opening paragraph on the sequence starting at one, second limit.",
+    "path": "README.md",
+    "prior_credit": "Percy A. MacMahon introduced the sequence. George E. Andrews studied it in 1975. Paul Erdős and Ronald L. Graham recorded the density and growth questions in their 1980 monograph.",
+    "revision": "6c31b4736aa6892c8a3d1df34cdbb6b0de1aceed",
+    "sha256": "2efd045c16566aa0215cb553f6971fded0b0054f33a203cfc162ebe88cdc85fb"
+  },
+  "source_digest": "2efd045c16566aa0215cb553f6971fded0b0054f33a203cfc162ebe88cdc85fb",
+  "sources": {
+    "README.md": {
+      "sha256": "2efd045c16566aa0215cb553f6971fded0b0054f33a203cfc162ebe88cdc85fb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (A : ℕ → ℕ),\n  (A 0 = 1 ∧ StrictMono A ∧\n    ∀ j : ℕ, IsLeast\n      {m : ℕ | A j < m ∧\n        ∀ a b : ℕ, Finset.Icc a b ⊆ Finset.Iic j →\n          m ≠ Finset.sum (Finset.Icc a b) A}\n      (A (j + 1))) →\n  ∀ c : ℝ, 0 < c →\n    Filter.Tendsto (fun k : ℕ => (A k : ℝ) / (k : ℝ) ^ (1 + c)) Filter.atTop (nhds (0 : ℝ))\n)\n",
+    "state": "preparing",
+    "target_digest": "ae6052abd0ced09561e70fe4ab37b9008c4bcd3e67ba9290b481b51d2b1033ec"
+  },
+  "target_id": "proposition"
+}
